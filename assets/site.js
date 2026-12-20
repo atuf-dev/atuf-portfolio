@@ -37,7 +37,7 @@
       svg: `<path class="m" d="M20 22 L140 22 L100 66 L100 104 L60 112 L60 66 Z"/>
             <circle class="o" cx="52" cy="38" r="7"/><circle class="o" cx="80" cy="36" r="7"/><circle class="o" cx="108" cy="38" r="7"/>
             <rect class="b" x="72" y="78" width="16" height="16" rx="3"/>` },
-    { id: "onetap", name: "One Tap", note: "Kotlin · Windows + Android",
+    { id: "onetap", name: "One Tap", note: "Kotlin · NearPay payments",
       svg: `<rect class="m" x="14" y="18" width="96" height="66" rx="5"/>
             <rect class="b" x="52" y="84" width="20" height="18"/><rect class="b" x="36" y="102" width="52" height="6" rx="2"/>
             <rect class="o" x="104" y="44" width="40" height="68" rx="7"/>

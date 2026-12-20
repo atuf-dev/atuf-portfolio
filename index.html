@@ -23,6 +23,8 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -91,6 +93,11 @@
       </div>
     </div>
   </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-row"><span>React<i class="chip o"></i></span><span>Node.js<i class="chip o"></i></span><span>SQL Server<i class="chip o"></i></span><span>Express<i class="chip o"></i></span><span>MongoDB<i class="chip o"></i></span><span>Material UI<i class="chip o"></i></span><span>GraphQL<i class="chip o"></i></span><span>React<i class="chip o"></i></span><span>Node.js<i class="chip o"></i></span></div>
+    <div class="strip-row"><span>C#<i class="chip m"></i></span><span>VB.NET<i class="chip m"></i></span><span>Kotlin<i class="chip m"></i></span><span>RS485<i class="chip b"></i></span><span>ANPR<i class="chip b"></i></span><span>X-ray imaging<i class="chip b"></i></span><span>Turnstiles<i class="chip b"></i></span><span>C#<i class="chip m"></i></span><span>VB.NET<i class="chip m"></i></span></div>
+  </div>
 
   <section class="block" id="work" aria-labelledby="work-h">
     <div class="wrap">
@@ -190,8 +197,8 @@
         </li>
         <li id="onetap">
           <details>
-            <summary><span class="chip m" title="Software + devices"></span><h4>One Tap</h4><span class="stack">Kotlin</span><span class="toggle" aria-hidden="true"></span></summary>
-            <div class="detail"><ul><li>One app in two parts: a Windows module and an Android module that work together.</li></ul></div>
+            <summary><span class="chip m" title="Software + devices"></span><h4>One Tap</h4><span class="stack">Kotlin, NearPay</span><span class="toggle" aria-hidden="true"></span></summary>
+            <div class="detail"><ul><li>Payment middleware: it takes the amount from the user's application and triggers NearPay, through its plugin, to collect the payment.</li><li>Built in two parts, a Windows module and an Android module, that work together.</li></ul></div>
           </details>
         </li>
       </ul>
@@ -242,5 +249,6 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/motion.js" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </body>
 </html>

@@ -1,0 +1,116 @@
+/* Motion layer. Everything that hides or moves content sits behind html.motion,
+   which is only set when JavaScript runs and reduced motion is off. */
+
+/* ---------- page load: the name gets scanned in ---------- */
+.motion .hero h1 { position: relative; width: max-content; max-width: 100%; }
+.motion .hero h1 span { animation: scan-in 1s cubic-bezier(.65,0,.25,1) both; }
+.motion .hero h1 .surname { animation-delay: .18s; }
+.motion .hero h1::after {
+  content: ""; position: absolute; top: -6%; bottom: -6%; width: 3px; background: var(--metal);
+  box-shadow: 0 0 24px 6px rgba(78,168,242,.6); animation: scan-beam 1.18s cubic-bezier(.65,0,.25,1) both;
+}
+@keyframes scan-in { from { clip-path: inset(-10% 100% -10% -5%); } to { clip-path: inset(-10% -5% -10% -5%); } }
+@keyframes scan-beam { 0% { left: 0; opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.motion .hero-intro > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) .75s both; }
+.motion .hero-intro > .hero-facts { animation-delay: .9s; }
+.motion .scanner { animation: rise 1s cubic-bezier(.2,.7,.2,1) 1s both; }
+.motion .site-head { animation: drop .6s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes drop { from { transform: translateY(-100%); } }
+
+/* ---------- X-ray lens over the surname ---------- */
+.surname { position: relative; width: max-content; }
+.lens {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+  -webkit-mask-image: radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%), #000 55%, transparent 100%);
+  mask-image: radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%), #000 55%, transparent 100%);
+}
+.lens::before {
+  content: attr(data-text); display: block; color: transparent; -webkit-text-stroke: 0;
+  background: linear-gradient(100deg, var(--organic), var(--mixed) 50%, var(--metal));
+  -webkit-background-clip: text; background-clip: text;
+}
+.hero h1:hover .lens { opacity: 1; }
+
+/* ---------- scroll progress ---------- */
+.progress {
+  position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--organic), var(--mixed), var(--metal));
+}
+.nav a:not(.resume-link) { position: relative; padding-block: .35rem; transition: color .2s; }
+.nav a:not(.resume-link)::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--mixed);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.nav a[aria-current] { color: var(--paper); }
+.nav a[aria-current]::after, .nav a:not(.resume-link):hover::after { transform: scaleX(1); }
+
+/* ---------- scroll reveals ---------- */
+.motion [data-reveal] {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity .7s ease var(--delay, 0s), transform .8s cubic-bezier(.2,.7,.2,1) var(--delay, 0s);
+}
+.motion [data-reveal="wipe"] {
+  opacity: 1; transform: none; clip-path: inset(-10% 98% -10% 0);
+  transition: clip-path .9s cubic-bezier(.65,0,.25,1) var(--delay, 0s);
+}
+.motion [data-reveal].in, .motion [data-reveal]:focus-within { opacity: 1; transform: none; }
+.motion [data-reveal="wipe"].in { clip-path: inset(-10% -10% -10% -2%); }
+
+/* ---------- tech strip: moves only as you scroll ---------- */
+.strip { overflow: hidden; border-top: 1px solid var(--rail); padding-block: clamp(1.5rem, 4vw, 3rem); }
+.strip-row {
+  display: flex; align-items: center; gap: 2.5rem; width: max-content; white-space: nowrap;
+  font-size: clamp(2.25rem, 6vw, 4.5rem); font-weight: 800; font-variation-settings: "wdth" 125; line-height: 1.15;
+}
+.strip-row span { display: flex; align-items: center; gap: 2.5rem; }
+.strip-row .chip { width: .3em; height: .3em; }
+.strip-row + .strip-row { color: transparent; -webkit-text-stroke: 1px var(--muted); }
+
+/* ---------- work rows ---------- */
+.work > li { position: relative; isolation: isolate; }
+.work > li::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 0) var(--my, 0), color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%);
+}
+.work > li::after {
+  content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.work > li:hover::before, .work > li:focus-within::before { opacity: 1; }
+.work > li:hover::after, .work > li:focus-within::after { transform: scaleX(1); }
+.work summary :is(h3, h4), .work summary .chip { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.work summary:hover :is(h3, h4) { text-decoration: none; transform: translateX(10px); }
+.work summary:hover .chip { transform: rotate(45deg) scale(1.25); }
+.work .detail { overflow: hidden; }
+
+/* ---------- experience line draws in ---------- */
+.motion .timeline li::after {
+  content: ""; position: absolute; left: 0; top: -2px; height: 2px; width: 100%; background: var(--mixed);
+  transform: scaleX(0); transform-origin: left; transition: transform .7s linear calc(var(--delay, 0s) + .3s);
+}
+.motion .timeline li.in::after { transform: scaleX(1); }
+@media (max-width: 860px) {
+  .motion .timeline li::after { left: -2px; top: 0; width: 2px; height: 100%; transform: scaleY(0); transform-origin: top; }
+  .motion .timeline li.in::after { transform: scaleY(1); }
+}
+.timeline li::before { z-index: 1; }
+
+/* ---------- portrait tilt, skills, contact ---------- */
+.portrait { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out; }
+.motion [data-reveal].portrait.in { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out, opacity .7s; }
+.motion .portrait.in::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 3px; top: 0; background: var(--metal);
+  box-shadow: 0 0 24px 8px rgba(78,168,242,.5); animation: scan-down 1.6s ease-in-out .2s both;
+}
+@keyframes scan-down { 0% { top: 0; opacity: 0; } 15%, 80% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.skills .chip { transition: transform .35s; }
+.skills > div:hover .chip { transform: rotate(45deg) scale(1.4); }
+.contact .email, .elsewhere a { transition: color .2s, transform .25s cubic-bezier(.2,.7,.2,1); }
+.elsewhere a { display: inline-block; }
+.elsewhere a:hover { transform: translateY(-3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .work > li::after, .work summary :is(h3, h4), .work summary .chip, .skills .chip, .portrait,
+  .nav a::after, .contact .email, .elsewhere a, .lens { transition: none !important; }
+}
